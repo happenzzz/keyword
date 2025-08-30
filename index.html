@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>코넬식 프레젠테이션 노트 — 민주주의 실천</title>
+
+<!-- KoPubWorld Batang -->
+<style>
+@font-face{
+  font-family:'KoPubWorldBatang';
+  font-weight:400; font-style:normal;
+  src:url('https://cdn.jsdelivr.net/gh/webfontworld/kopus/KoPubWorldBatangLight.woff2') format('woff2');
+  font-display:swap;
+}
+@font-face{
+  font-family:'KoPubWorldBatang';
+  font-weight:700; font-style:normal;
+  src:url('https://cdn.jsdelivr.net/gh/webfontworld/kopus/KoPubWorldBatangBold.woff2') format('woff2');
+  font-display:swap;
+}
+:root{
+  --fs:48px; --lh:1.6; --gap:calc(var(--fs)*var(--lh));
+  --ink:#0b1220; --paper:#fff;
+  --line:#9ec5ff33;              /* 가로 줄 */
+  --marginline:#ff597a80;        /* 왼쪽 여백 기준선 */
+  --sepline:rgba(0,0,0,.22);     /* 코넬 세로 구분선 */
+  --board:#e5e7eb; --accent:#10b981;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;background:#f3f6fb;color:var(--ink);font-family:'KoPubWorldBatang',serif}
+
+/* 툴바 */
+.toolbar{
+  position:fixed; inset:auto 24px 24px auto; z-index:3;
+  display:flex; gap:10px; flex-wrap:wrap;
+  background:#ffffffcc; backdrop-filter:blur(6px);
+  border:1px solid var(--board); border-radius:16px; padding:10px 12px;
+  box-shadow:0 10px 30px rgba(2,6,23,.12); font-weight:700;
+}
+.btn{appearance:none;border:1px solid var(--board);background:#fff;padding:10px 14px;border-radius:12px;cursor:pointer}
+.btn.primary{background:var(--accent);color:#fff;border-color:transparent}
+.btn:active{transform:translateY(1px)}
+
+/* 보드 레이아웃 */
+.stage{height:100vh;width:100vw;padding:3vh 3vw;display:grid;place-items:center}
+.board{
+  width:min(96vw,1800px);height:min(90vh,1000px);
+  background:var(--paper);border:1px solid var(--board);border-radius:22px;
+  box-shadow:0 30px 60px rgba(2,6,23,.16);
+  display:grid;grid-template-columns:28% 72%;overflow:hidden;position:relative;
+}
+/* 코넬 세로 구분선 */
+.board::after{content:"";position:absolute;top:0;bottom:0;left:28%;width:3px;background:var(--sepline)}
+
+/* 줄노트 배경 */
+.lined{position:relative;padding:0 2.4vw}
+.lined::before{
+  content:"";position:absolute;inset:0;
+  background:repeating-linear-gradient(to bottom,
+    var(--line) 0px, var(--line) 2px,
+    transparent 2px, transparent var(--gap));
+  pointer-events:none;
+}
+/* 첫 줄 내려주기(겹침 방지) */
+.padTop{padding-top:var(--gap);padding-bottom:calc(var(--gap)*.6)}
+
+/* 왼쪽 여백 기준선 */
+.cue::after{
+  content:"";position:absolute;top:0;bottom:0;left:8%;
+  width:3px;background:linear-gradient(to bottom,transparent 0 2%,var(--marginline) 2% 98%,transparent 98% 100%);
+  pointer-events:none;
+}
+
+/* 날짜/교시 입력줄 (오른쪽 상단에 배치) */
+.dateRow{
+  line-height:var(--gap); font-size:calc(var(--fs)*0.78);
+  position:relative; z-index:1; margin-bottom:calc(var(--gap)*0.2);
+}
+.dateCell{
+  display:inline-block; min-width:calc(var(--fs)*1.6);
+  border-bottom:2px solid rgba(0,0,0,.35);
+  margin:0 .35ch; text-align:center; outline:none;
+}
+.label{margin:0 .5ch 0 .2ch}
+
+/* 왼쪽: 핵심개념 */
+.word{line-height:var(--gap);font-size:var(--fs);outline:none;display:block;padding-left:10%}
+.word[contenteditable]:empty::before{content:"핵심개념을 쓰세요";color:#9aa7b2}
+
+/* 오른쪽: 사례 3문장 (점 없음) */
+.line{line-height:var(--gap);font-size:var(--fs);outline:none;display:block;padding-left:0;position:relative}
+.line::before{content:none}
+.line[contenteditable]:empty::before{content:"사례 문장을 쓰세요";color:#9aa7b2;position:absolute;left:0}
+
+/* 세로 화면 대비 */
+@media (max-aspect-ratio:4/3){
+  .board{grid-template-columns:1fr;height:90vh}
+  .board::after{display:none}
+  .cue::after{left:10%}
+}
+</style>
+</head>
+<body>
+<div class="stage">
+  <section class="board" role="region" aria-label="코넬식 프레젠테이션 노트">
+    <!-- 왼쪽: 핵심개념 -->
+    <aside class="cue lined padTop" aria-label="핵심개념">
+      <div class="word" contenteditable="true">인간존중</div>
+      <div class="word" contenteditable="true">평등</div>
+      <div class="word" contenteditable="true">자유</div>
+      <div class="word" contenteditable="true">참여</div>
+    </aside>
+
+    <!-- 오른쪽: 날짜/교시 + 사례 3문장 -->
+    <section class="notes lined padTop" aria-label="사례 3문장">
+      <!-- 날짜/교시 (오른쪽 맨 위) -->
+      <div class="dateRow" aria-label="날짜와 교시 입력">
+        <span class="dateCell" contenteditable="true">20</span><span class="label">년</span>
+        <span class="dateCell" contenteditable="true"></span><span class="label">월</span>
+        <span class="dateCell" contenteditable="true"></span><span class="label">일</span>
+        <span class="dateCell" contenteditable="true"></span><span class="label">교시</span>
+      </div>
+
+      <div class="line" contenteditable="true">급식 설문에 참여해 알레르기 표시를 더 정확히 해 달라고 의견을 냈음.</div>
+      <div class="line" contenteditable="true">반회의에서 조용한 친구도 발언할 수 있도록 ‘조용 손 신호’를 제안했음.</div>
+      <div class="line" contenteditable="true">운동장 사용 시간을 번갈아 쓰는 시간표로 합의하고 모두가 지켰음.</div>
+    </section>
+  </section>
+</div>
+
+<!-- 툴바 -->
+<div class="toolbar" aria-label="화면 조절">
+  <button class="btn" onclick="fs(-6)">– 글자 작게</button>
+  <button class="btn" onclick="fs(6)">+ 글자 크게</button>
+  <button class="btn primary" onclick="toggleFull()">전체화면</button>
+  <button class="btn" onclick="clearAll()">빈 템플릿</button>
+  <button class="btn" onclick="fillExample()">예시 채우기</button>
+</div>
+
+<script>
+function fs(delta){
+  const rs=getComputedStyle(document.documentElement);
+  const now=parseFloat(rs.getPropertyValue('--fs'));
+  const next=Math.max(28,Math.min(96,now+delta));
+  document.documentElement.style.setProperty('--fs',next+'px');
+}
+function toggleFull(){
+  if(!document.fullscreenElement){document.documentElement.requestFullscreen().catch(()=>{});}
+  else{document.exitFullscreen().catch(()=>{});}
+}
+function clearAll(){document.querySelectorAll('[contenteditable]').forEach(el=>el.textContent="");}
+function fillExample(){
+  const words=["인간존중","평등","자유","참여"];
+  document.querySelectorAll('.word').forEach((el,i)=>el.textContent=words[i]??"");
+  const lines=[
+    "급식 설문에 참여해 알레르기 표시를 더 정확히 해 달라고 의견을 냈음.",
+    "반회의에서 조용한 친구도 발언할 수 있도록 ‘조용 손 신호’를 제안했음.",
+    "운동장 사용 시간을 번갈아 쓰는 시간표로 합의하고 모두가 지켰음."
+  ];
+  document.querySelectorAll('.line').forEach((el,i)=>el.textContent=lines[i]??"");
+}
+fillExample();
+</script>
+</body>
+</html>
